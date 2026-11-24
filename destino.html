@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro de Viagem - VivaBrasil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Viva<span>Brasil</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">← Voltar para Início</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="detalhe-destino">
+            <img id="foto-destino" src="" alt="Foto do Destino">
+            <div class="detalhe-info">
+                <span id="regiao-destino" class="card-tag">Região</span>
+                <h1 id="titulo-destino">Carregando destino...</h1>
+                <p id="descricao-destino"></p>
+                
+                <h3>Roteiro Sugerido (3 Dias)</h3>
+                <ul id="roteiro-lista" class="lista-roteiro"></ul>
+
+                <a href="index.html#contato" class="btn">Reservar este Pacote</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 VivaBrasil Turismo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const dadosDestinos = {
+            rio: {
+                titulo: "Rio de Janeiro, RJ",
+                regiao: "Sudeste",
+                imagem: "img/rio.jpg",
+                descricao: "A Cidade Maravilhosa combina paisagens naturais icônicas, praias mundialmente famosas e uma vida cultural vibrante.",
+                roteiro: [
+                    "Dia 1: Subida ao Cristo Redentor pela manhã e pôr do sol no Pão de Açúcar.",
+                    "Dia 2: Caminhada pelas praias de Ipanema e Copacabana e visita ao Jardim Botânico.",
+                    "Dia 3: Passeio histórico pelo centro, Escadaria Selarón e noite na Lapa."
+                ]
+            },
+            lencois: {
+                titulo: "Lençóis Maranhenses, MA",
+                regiao: "Nordeste",
+                imagem: "img/lencois.jpg",
+                descricao: "Um parque nacional único no mundo, onde dunas gigantescas de areia branca guardam lagoas de água doce azul e verde.",
+                roteiro: [
+                    "Dia 1: Chegada em Barreirinhas e passeio de 4x4 até a Lagoa Azul e Lagoa Bonita.",
+                    "Dia 2: Passeio de lancha pelo Rio Preguiças passando por Vassouras, Mandacaru e Caburé.",
+                    "Dia 3: Visita à vila de Atins e banho nas lagoas cristalinas pouco exploradas."
+                ]
+            },
+            cataratas: {
+                titulo: "Foz do Iguaçu, PR",
+                regiao: "Sul",
+                imagem: "img/cataratas.jpg",
+                descricao: "Lar de um dos maiores conjuntos de quedas d'água do planeta, cercado por uma reserva de Mata Atlântica preservada.",
+                roteiro: [
+                    "Dia 1: Trilha panorâmica das Cataratas (lado brasileiro) e visita ao Parque das Aves.",
+                    "Dia 2: Passeio de barco Macuco Safari bem próximo às quedas d'água e Usina de Itaipu.",
+                    "Dia 3: Visita ao Marco das Três Fronteiras com apresentação cultural ao entardecer."
+                ]
+            },
+            amazonia: {
+                titulo: "Amazônia, AM",
+                regiao: "Norte",
+                imagem: "img/amazonia.jpg",
+                descricao: "Uma imersão na maior biodiversidade do planeta, navegando por rios imensos e conhecendo comunidades ribeirinhas.",
+                roteiro: [
+                    "Dia 1: City tour em Manaus (Teatro Amazonas) e passeio ao Encontro das Águas.",
+                    "Dia 2: Hospedagem em hotel de selva com trilha ecológica e focagem noturna de jacarés.",
+                    "Dia 3: Visita a uma comunidade indígena e interação sustentável com botos-cor-de-rosa."
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const local = params.get("local") || "rio";
+        const destino = dadosDestinos[local];
+
+        if (destino) {
+            document.getElementById("titulo-destino").textContent = destino.titulo;
+            document.getElementById("regiao-destino").textContent = destino.regiao;
+            document.getElementById("foto-destino").src = destino.imagem;
+            document.getElementById("descricao-destino").textContent = destino.descricao;
+
+            const lista = document.getElementById("roteiro-lista");
+            destino.roteiro.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                lista.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra o Brasil - Viagens e Turismo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Viva<span>Brasil</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#destinos">Destinos</a></li>
+                <li><a href="#dicas">Dicas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Explore as Maravilhas do Brasil</h1>
+        <p>Das praias paradisíacas do Nordeste às florestas exuberantes da Amazônia e o charme das serras do Sul.</p>
+        <a href="#destinos" class="btn">Conhecer Destinos</a>
+    </section>
+
+    <main class="container" id="destinos">
+        <div class="section-title">
+            <h2>Destinos Imperdíveis</h2>
+            <p>Escolha a sua próxima aventura em território nacional</p>
+        </div>
+
+        <div class="grid-destinos">
+            <!-- Card 1 -->
+            <article class="card">
+                <img src="img/rio.jpg" alt="Rio de Janeiro">
+                <div class="card-content">
+                    <span class="card-tag">Sudeste</span>
+                    <h3>Rio de Janeiro, RJ</h3>
+                    <p>Famosa pelas praias de Copacabana e Ipanema, pelo Cristo Redentor e pela energia contagiante do samba.</p>
+                    <a href="destino.html?local=rio" class="card-link">Ver roteiro →</a>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card">
+                <img src="img/lencois.jpg" alt="Lençóis Maranhenses">
+                <div class="card-content">
+                    <span class="card-tag">Nordeste</span>
+                    <h3>Lençóis Maranhenses, MA</h3>
+                    <p>Um cenário surreal formado por imensas dunas de areia branca intercaladas por lagoas cristalinas.</p>
+                    <a href="destino.html?local=lencois" class="card-link">Ver roteiro →</a>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card">
+                <img src="img/cataratas.jpg" alt="Cataratas do Iguaçu">
+                <div class="card-content">
+                    <span class="card-tag">Sul</span>
+                    <h3>Foz do Iguaçu, PR</h3>
+                    <p>Abriga uma das Sete Maravilhas Naturais do Mundo, com centenas de quedas d'água em meio à Mata Atlântica.</p>
+                    <a href="destino.html?local=cataratas" class="card-link">Ver roteiro →</a>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="card">
+                <img src="img/amazonia.jpg" alt="Floresta Amazônica">
+                <div class="card-content">
+                    <span class="card-tag">Norte</span>
+                    <h3>Amazônia, AM</h3>
+                    <p>A maior floresta tropical do planeta oferece ecoturismo, passeios de barco pelos rios e imersão cultural.</p>
+                    <a href="destino.html?local=amazonia" class="card-link">Ver roteiro →</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <section class="dicas-section" id="dicas">
+        <div class="dicas-grid">
+            <div class="dica-item">
+                <h3>☀️ Melhor Época</h3>
+                <p>O Brasil tem clima variado. Pesquise a estação seca de cada região antes de fechar as passagens.</p>
+            </div>
+            <div class="dica-item">
+                <h3>🍲 Gastronomia</h3>
+                <p>Experimente os pratos típicos locais, desde o acarajé baiano até o churrasco gaúcho e o tacacá paraense.</p>
+            </div>
+            <div class="dica-item">
+                <h3>🎒 Bagagem</h3>
+                <p>Leve roupas leves, protetor solar e repelente, especialmente para destinos de praia e ecoturismo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato Completa -->
+    <section class="contato-section" id="contato">
+        <div class="section-title">
+            <h2>Fale Conosco</h2>
+            <p>Tire suas dúvidas ou solicite um roteiro personalizado com nossos especialistas</p>
+        </div>
+
+        <div class="contato-container">
+            <!-- Coluna 1: Informações Diretas -->
+            <div class="contato-info">
+                <h3>Canais de Atendimento</h3>
+                <p>Estamos prontos para ajudar você a planejar a viagem dos seus sonhos pelo Brasil.</p>
+                
+                <div class="info-item">
+                    <strong>📱 WhatsApp:</strong>
+                    <a href="https://wa.me" target="_blank">(11) 99999-9999</a>
+                </div>
+
+                <div class="info-item">
+                    <strong>📞 Telefone:</strong>
+                    <span>0800 123 4567</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>✉️ E-mail:</strong>
+                    <a href="mailto:contato@vivabrasilturismo.com.br">contato@vivabrasilturismo.com.br</a>
+                </div>
+
+                <div class="info-item">
+                    <strong>📍 Endereço:</strong>
+                    <span>Av. Paulista, 1000 - São Paulo, SP</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>🕒 Horário:</strong>
+                    <span>Segunda a Sexta, das 9h às 18h</span>
+                </div>
+            </div>
+
+            <!-- Coluna 2: Formulário -->
+            <form class="form-contato" onsubmit="enviarFormulario(event)">
+                <input type="text" placeholder="Seu nome completo" required>
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <input type="tel" placeholder="Seu WhatsApp (com DDD)" required>
+                <select required>
+                    <option value="">Selecione o destino de interesse</option>
+                    <option value="rio">Rio de Janeiro, RJ</option>
+                    <option value="lencois">Lençóis Maranhenses, MA</option>
+                    <option value="cataratas">Foz do Iguaçu, PR</option>
+                    <option value="amazonia">Amazônia, AM</option>
+                </select>
+                <textarea rows="4" placeholder="Conte-nos quantos dias pretende viajar ou tire suas dúvidas..." required></textarea>
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        💬
+    </a>
+
+    <footer>
+        <p>&copy; 2026 VivaBrasil Turismo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function enviarFormulario(event) {
+            event.preventDefault();
+            alert("Mensagem enviada com sucesso! Em breve entraremos em contato com seu roteiro.");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
