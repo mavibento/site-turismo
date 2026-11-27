@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS vivabrasil_db;
+USE vivabrasil_db;
+
+CREATE TABLE IF NOT EXISTS contatos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    whatsapp VARCHAR(30),
+    destino VARCHAR(100),
+    mensagem TEXT NOT NULL,
+    data_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

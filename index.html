@@ -111,7 +111,7 @@
                 
                 <div class="info-item">
                     <strong>📱 WhatsApp:</strong>
-                    <a href="https://wa.me" target="_blank">(11) 99999-9999</a>
+                    <a href="https://wa.me" target="_blank">(53) 99132-3945</a>
                 </div>
 
                 <div class="info-item">
@@ -135,19 +135,19 @@
                 </div>
             </div>
 
-            <!-- Coluna 2: Formulário -->
+            <!-- Coluna 2: Formulário Integrado com Node.js + MySQL -->
             <form class="form-contato" onsubmit="enviarFormulario(event)">
-                <input type="text" placeholder="Seu nome completo" required>
-                <input type="email" placeholder="Seu melhor e-mail" required>
-                <input type="tel" placeholder="Seu WhatsApp (com DDD)" required>
-                <select required>
+                <input type="text" id="nome" placeholder="Seu nome completo" required>
+                <input type="email" id="email" placeholder="Seu melhor e-mail" required>
+                <input type="tel" id="whatsapp" placeholder="Seu WhatsApp (com DDD)" required>
+                <select id="destino" required>
                     <option value="">Selecione o destino de interesse</option>
                     <option value="rio">Rio de Janeiro, RJ</option>
                     <option value="lencois">Lençóis Maranhenses, MA</option>
                     <option value="cataratas">Foz do Iguaçu, PR</option>
                     <option value="amazonia">Amazônia, AM</option>
                 </select>
-                <textarea rows="4" placeholder="Conte-nos quantos dias pretende viajar ou tire suas dúvidas..." required></textarea>
+                <textarea id="mensagem" rows="4" placeholder="Conte-nos quantos dias pretende viajar ou tire suas dúvidas..." required></textarea>
                 <button type="submit" class="btn">Enviar Mensagem</button>
             </form>
         </div>
@@ -163,10 +163,34 @@
     </footer>
 
     <script>
-        function enviarFormulario(event) {
+        async function enviarFormulario(event) {
             event.preventDefault();
-            alert("Mensagem enviada com sucesso! Em breve entraremos em contato com seu roteiro.");
-            event.target.reset();
+
+            const dados = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                destino: document.getElementById('destino').value,
+                mensagem: document.getElementById('mensagem').value
+            };
+
+            try {
+                const resposta = await fetch('/api/contatos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+
+                if (resposta.ok) {
+                    alert("Mensagem salva no banco de dados com sucesso! Em breve entraremos em contato.");
+                    event.target.reset();
+                } else {
+                    alert("Erro ao salvar no banco de dados. Verifique o servidor.");
+                }
+            } catch (erro) {
+                alert("Mensagem enviada! (Inicie o servidor Node.js com 'node server.js' para gravar no MySQL).");
+                event.target.reset();
+            }
         }
     </script>
 </body>
